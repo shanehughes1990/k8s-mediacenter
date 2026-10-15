@@ -19,6 +19,7 @@ Welcome in! This is a home media stack that loves movie night, tidy folders, and
 * **[Prowlarr](https://prowlarr.com/)** 🕸️ keeps the indexers in a row.
 * **[SABnzbd](https://sabnzbd.org/)** 📥 does the heavy lifting for Usenet.
 * **[NZBFast](https://github.com/nzbfast/nzbfast)** ⚡ sits beside SABnzbd and uses the same downloads folder.
+* **[Decluttarr](https://github.com/ManiMatter/decluttarr)** 🧹 watches the Sonarr and Radarr queues. Stalled or failed grabs on NZBFast and SABnzbd get cleared, and the *arrs go looking again.
 * **[Profilarr](https://github.com/Dictionarry-Hub/profilarr)** ⚙️ v2, plus `profilarr-parser`, keeps quality profiles in sync.
 
 ### 🛡️ The friendly guardians
@@ -69,7 +70,6 @@ The scripts in `scripts/` look after the machine that runs this stack. The insta
 
 ## 🔮 Someday, with confetti
 
-* [ ] **Decluttarr** 🧹 for a tidier library
 * [ ] **Flemmarr** 📄 for Arr config as code
 * [ ] **Huntarr.io** 🏹 for finding what is missing
 * [ ] **Maintainerr** 🛠️ for keeping the library fresh

@@ -4,6 +4,7 @@ include:
   - apps/authentik.yml
   - apps/cloud-sql-proxy.yml
   - apps/cloudflare-ddns.yml
+  - apps/decluttarr.yml
   - apps/homarr.yml
   - apps/nzbfast.yml
   - apps/plex.yml

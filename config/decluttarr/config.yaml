@@ -1,0 +1,35 @@
+# Clears stalled and failed Usenet downloads so Sonarr and Radarr can search again.
+# NZBFast is the primary client. SABnzbd is the second. Names match the *arr download clients.
+# A download has to look stalled or slow on 3 checks, 10 minutes apart, before it is removed.
+general:
+  log_level: INFO
+  test_run: false
+  timer: 10
+
+job_defaults:
+  max_strikes: 3
+
+jobs:
+  remove_failed_downloads:
+  remove_slow:
+    min_speed: 100
+    max_strikes: 3
+  remove_stalled:
+    max_strikes: 3
+
+instances:
+  sonarr:
+    - base_url: "http://sonarr:8989"
+      api_key: !ENV SONARR_API_KEY
+  radarr:
+    - base_url: "http://radarr:7878"
+      api_key: !ENV RADARR_API_KEY
+
+download_clients:
+  sabnzbd:
+    - base_url: "http://nzbfast:6789"
+      api_key: !ENV NZBFAST_API_KEY
+      name: "nzbfast"
+    - base_url: "http://sabnzbd:8080"
+      api_key: !ENV SABNZBD_API_KEY
+      name: "SABnzbd"
