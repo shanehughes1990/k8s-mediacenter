@@ -16,6 +16,7 @@ include:
   - apps/seerr.yml
   - apps/sonarr.yml
   - apps/tautulli.yml
+  - apps/uptime-kuma.yml
   - apps/traefik.yml
   - apps/vaultwarden.yml
   - apps/watchtower.yml

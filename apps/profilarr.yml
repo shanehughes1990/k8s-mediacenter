@@ -9,6 +9,8 @@ services:
       - TZ=${TZ}
       - ORIGIN=https://profilarr.${CLOUDFLARE_ZONE_NAME}
       - PROFILARR_API_KEY=${PROFILARR_API_KEY}
+      # Authentik ForwardAuth is the door. Profilarr's own login is a second one.
+      - AUTH=off
       - PARSER_HOST=profilarr-parser
       - PARSER_PORT=5000
     depends_on:

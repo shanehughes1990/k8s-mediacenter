@@ -29,3 +29,4 @@ secrets/
 *.pem
 *.key
 *.crt
+.grok/config.toml

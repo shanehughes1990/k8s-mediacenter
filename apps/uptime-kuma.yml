@@ -1,0 +1,23 @@
+services:
+  uptime-kuma:
+    # Major tag. Watchtower follows this tag, so 2.x updates apply and a major bump does not.
+    # SQLite lives in the volume. This service does not use the stack Postgres.
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ}
+      - UPTIME_KUMA_DB_TYPE=sqlite
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.uptime-kuma.rule=Host(`uptime.${CLOUDFLARE_ZONE_NAME}`)"
+      - "traefik.http.routers.uptime-kuma.entrypoints=websecure"
+      - "traefik.http.routers.uptime-kuma.middlewares=authentik@docker"
+      - "traefik.http.services.uptime-kuma.loadbalancer.server.port=3001"
+      - "com.centurylinklabs.watchtower.enable=true"
+    networks:
+      - mediacenter
+    volumes:
+      - ${CONFIG_DIR}/uptime-kuma:/app/data
+      # Container checks read the Docker socket. The UI stays behind Authentik.
+      - /var/run/docker.sock:/var/run/docker.sock
