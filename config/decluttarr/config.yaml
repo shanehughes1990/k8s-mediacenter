@@ -1,6 +1,8 @@
 # Clears stalled and failed Usenet downloads so Sonarr and Radarr can search again.
 # NZBFast is the primary client. SABnzbd is the second. Names match the *arr download clients.
 # A download has to look stalled or slow on 3 checks, 10 minutes apart, before it is removed.
+# Completed grabs that matched only by ID are removed on the next check and blocklisted.
+# Other import problems stay in the queue.
 general:
   log_level: INFO
   test_run: false
@@ -11,6 +13,9 @@ job_defaults:
 
 jobs:
   remove_failed_downloads:
+  remove_failed_imports:
+    message_patterns:
+      - "*matched to * by ID*"
   remove_slow:
     min_speed: 100
     max_strikes: 3
