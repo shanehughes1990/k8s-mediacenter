@@ -1,6 +1,8 @@
 services:
   postgresql:
-    image: postgres:latest
+    # Major tag, not latest. Watchtower follows this tag, so 18.x updates apply
+    # and a major bump does not. Data stays in /var/lib/postgresql/18 for pg_upgrade.
+    image: postgres:18
     container_name: postgresql
     restart: unless-stopped
     environment:
@@ -20,7 +22,7 @@ services:
       - ${CONFIG_DIR}/postgresql:/var/lib/postgresql
 
   postgresql-init:
-    image: postgres:latest
+    image: postgres:18
     container_name: postgresql-init
     depends_on:
       postgresql:

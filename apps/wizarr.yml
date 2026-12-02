@@ -17,5 +17,7 @@ services:
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
       - mediacenter
+    ports:
+      - "127.0.0.1:5690:5690"
     volumes:
       - ${CONFIG_DIR}/wizarr:/data

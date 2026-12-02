@@ -1,0 +1,20 @@
+services:
+  decluttarr:
+    image: ghcr.io/manimatter/decluttarr:latest
+    container_name: decluttarr
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - NZBFAST_API_KEY=${NZBFAST_API_KEY}
+      - RADARR_API_KEY=${RADARR_API_KEY}
+      - SABNZBD_API_KEY=${SABNZBD_API_KEY}
+      - SONARR_API_KEY=${SONARR_API_KEY}
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    networks:
+      - mediacenter
+    volumes:
+      - ../config/decluttarr/config.yaml:/app/config/config.yaml:ro
+      - ${CONFIG_DIR}/decluttarr/logs:/app/logs

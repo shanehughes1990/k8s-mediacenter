@@ -4,6 +4,7 @@ include:
   - apps/authentik.yml
   - apps/cloud-sql-proxy.yml
   - apps/cloudflare-ddns.yml
+  - apps/decluttarr.yml
   - apps/homarr.yml
   - apps/nzbfast.yml
   - apps/plex.yml
@@ -15,6 +16,7 @@ include:
   - apps/seerr.yml
   - apps/sonarr.yml
   - apps/tautulli.yml
+  - apps/uptime-kuma.yml
   - apps/traefik.yml
   - apps/vaultwarden.yml
   - apps/watchtower.yml

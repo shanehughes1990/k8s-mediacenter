@@ -19,17 +19,19 @@ Welcome in! This is a home media stack that loves movie night, tidy folders, and
 * **[Prowlarr](https://prowlarr.com/)** 🕸️ keeps the indexers in a row.
 * **[SABnzbd](https://sabnzbd.org/)** 📥 does the heavy lifting for Usenet.
 * **[NZBFast](https://github.com/nzbfast/nzbfast)** ⚡ sits beside SABnzbd and uses the same downloads folder.
+* **[Decluttarr](https://github.com/ManiMatter/decluttarr)** 🧹 watches the Sonarr and Radarr queues. Stalled or failed grabs on NZBFast and SABnzbd get cleared, and so do finished downloads that only matched by ID. The *arrs go looking again.
 * **[Profilarr](https://github.com/Dictionarry-Hub/profilarr)** ⚙️ v2, plus `profilarr-parser`, keeps quality profiles in sync.
 
 ### 🛡️ The friendly guardians
 
 * **[Traefik](https://traefik.io/)** 🚦 is the reverse proxy, with HTTPS from the certs in `secrets/certs/`.
-* **[Authentik](https://goauthentik.io/)** 🪪 greets visitors at the door. See `docs/AUTHENTIK_APP_SETUP.md` when you want another app on the list.
+* **[Authentik](https://goauthentik.io/)** 🪪 greets visitors at the door with Login with Plex. See `docs/AUTHENTIK_APP_SETUP.md` when you want another app on the list. `docs/USER_EXPERIENCE.md` maps Homarr, Authentik, Wizarr, Seerr, and Tautulli. `docs/SSO_LIMITS.md` says which apps keep their own Plex login, and which ones borrow Authentik only because they cannot speak Plex.
 * **[PostgreSQL](https://www.postgresql.org/)** 🐘 holds the app databases. `postgresql-init` creates them for you.
 * **[Vaultwarden](https://github.com/dani-garcia/vaultwarden)** 🔐 keeps passwords at home, stored in Postgres.
 * **[Cloudflare DDNS](https://github.com/hotio/cloudflareddns)** ☁️ keeps the zone pointed at home, including `triton-dev`.
 * **[Cloud SQL Proxy](https://github.com/GoogleCloudPlatform/cloud-sql-proxy)** ☁️ opens a safe path to Google Cloud SQL.
 * **[Watchtower](https://containrrr.dev/watchtower/)** 🗼 tucks container updates in while you sleep.
+* **[Uptime Kuma](https://github.com/louislam/uptime-kuma)** 💚 watches every service from inside the stack and from the public hostnames. It keeps its own SQLite file, so it stays up when Postgres does not.
 
 Scrutiny has a compose file in `apps/scrutiny.yml` and is sitting this one out. Its include line in `docker-compose.yml` is commented, ready for a comeback whenever you like.
 
@@ -69,7 +71,6 @@ The scripts in `scripts/` look after the machine that runs this stack. The insta
 
 ## 🔮 Someday, with confetti
 
-* [ ] **Decluttarr** 🧹 for a tidier library
 * [ ] **Flemmarr** 📄 for Arr config as code
 * [ ] **Huntarr.io** 🏹 for finding what is missing
 * [ ] **Maintainerr** 🛠️ for keeping the library fresh
