@@ -31,6 +31,7 @@ Welcome in! This is a home media stack that loves movie night, tidy folders, and
 * **[Cloudflare DDNS](https://github.com/hotio/cloudflareddns)** ☁️ keeps the zone pointed at home, including `triton-dev`.
 * **[Cloud SQL Proxy](https://github.com/GoogleCloudPlatform/cloud-sql-proxy)** ☁️ opens a safe path to Google Cloud SQL.
 * **[Watchtower](https://containrrr.dev/watchtower/)** 🗼 tucks container updates in while you sleep.
+* **Docker image prune** 🧹 takes the untagged leftovers out every Sunday at 04:00 America/Toronto. Images a container is still using stay right where they are.
 * **[Uptime Kuma](https://github.com/louislam/uptime-kuma)** 💚 watches every service from inside the stack and from the public hostnames. It keeps its own SQLite file, so it stays up when Postgres does not.
 
 Scrutiny has a compose file in `apps/scrutiny.yml` and is sitting this one out. Its include line in `docker-compose.yml` is commented, ready for a comeback whenever you like.

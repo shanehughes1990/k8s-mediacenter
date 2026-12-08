@@ -5,6 +5,7 @@ include:
   - apps/cloud-sql-proxy.yml
   - apps/cloudflare-ddns.yml
   - apps/decluttarr.yml
+  - apps/docker-image-prune.yml
   - apps/homarr.yml
   - apps/nzbfast.yml
   - apps/plex.yml
