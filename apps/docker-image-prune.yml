@@ -1,0 +1,21 @@
+services:
+  docker-image-prune:
+    image: docker:29-cli
+    container_name: docker-image-prune
+    restart: unless-stopped
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        set -eu
+        # Sunday 04:00 local time. Dangling images only: untagged and unused.
+        echo "0 4 * * 0 /usr/local/bin/docker image prune -f > /proc/1/fd/1 2> /proc/1/fd/2" > /etc/crontabs/root
+        exec crond -f -l 2
+    environment:
+      - TZ=${TZ}
+    networks:
+      - mediacenter
+    volumes:
+      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
+      - /usr/share/zoneinfo/America/Toronto:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock
