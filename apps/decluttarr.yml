@@ -14,7 +14,7 @@ services:
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ../config/decluttarr/config.yaml:/app/config/config.yaml:ro
       - ${CONFIG_DIR}/decluttarr/logs:/app/logs

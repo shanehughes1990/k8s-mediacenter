@@ -9,6 +9,6 @@ services:
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock

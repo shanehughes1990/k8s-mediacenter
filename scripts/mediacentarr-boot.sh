@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Bring the mediacenter stack (and host GPU drivers) up cleanly after boot or maintenance.
-# Intended to run as root via systemd: mediacenter.service
+# Bring the mediacentarr stack (and host GPU drivers) up cleanly after boot or maintenance.
+# Intended to run as root via systemd: mediacentarr.service
 
 set -euo pipefail
 
-COMPOSE_DIR="${COMPOSE_DIR:-/data/workspace/k8s-mediacenter}"
+COMPOSE_DIR="${COMPOSE_DIR:-/data/workspace/mediacentarr}"
 COMPOSE_FILE="${COMPOSE_FILE:-${COMPOSE_DIR}/docker-compose.yml}"
-LOG_TAG="mediacenter-boot"
+LOG_TAG="mediacentarr-boot"
 MAX_WAIT_DOCKER=120
 MAX_WAIT_NVIDIA=60
 
@@ -98,7 +98,7 @@ report_status() {
 }
 
 main() {
-  log "starting mediacenter boot sequence"
+  log "starting mediacentarr boot sequence"
   wait_for_docker
   ensure_nvidia
   start_stack

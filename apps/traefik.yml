@@ -14,7 +14,7 @@ services:
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     ports:
       - "32760:80"
       - "32761:443"

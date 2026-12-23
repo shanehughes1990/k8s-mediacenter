@@ -22,6 +22,6 @@ services:
       - "traefik.http.services.seerr.loadbalancer.server.port=5055"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/seerr:/app/config

@@ -23,7 +23,7 @@ services:
       - ${CONFIG_DIR}/authentik:/data
       - ${CONFIG_DIR}/authentik/custom-templates:/templates
     networks:
-      - mediacenter
+      - mediacentarr
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.authentik.rule=Host(`auth.${CLOUDFLARE_ZONE_NAME}`)"
@@ -58,4 +58,4 @@ services:
       - ${CONFIG_DIR}/authentik/certs:/certs
       - ${CONFIG_DIR}/authentik/custom-templates:/templates
     networks:
-      - mediacenter
+      - mediacentarr

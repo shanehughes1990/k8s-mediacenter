@@ -12,7 +12,7 @@ services:
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     ports:
       - "30001:3306" # MySQL
       - "30002:5432" # Postgres

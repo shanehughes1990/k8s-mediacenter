@@ -16,7 +16,7 @@ services:
       - "traefik.http.services.nzbfast.loadbalancer.server.port=6789"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/nzbfast:/config
       - ${CONFIG_DIR}/nzbfast-watch:/watch

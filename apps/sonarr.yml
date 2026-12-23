@@ -17,7 +17,7 @@ services:
       - "traefik.http.services.sonarr.loadbalancer.server.port=8989"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/sonarr:/config
       - ${TV_SHOWS_DIR}:/data/media/tvshows

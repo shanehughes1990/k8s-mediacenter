@@ -16,7 +16,7 @@ services:
       - "traefik.http.services.uptime-kuma.loadbalancer.server.port=3001"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/uptime-kuma:/app/data
       # Container checks read the Docker socket. The UI stays behind Authentik.

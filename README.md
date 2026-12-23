@@ -1,4 +1,4 @@
-# 🍿 The Happiest Little Media Center
+# 🍿 mediacentarr — The Happiest Little Media Center
 
 Welcome in! This is a home media stack that loves movie night, tidy folders, and Docker Compose. It is bright, it is ready to binge, and it is thrilled you are here. 🎉
 
@@ -62,7 +62,7 @@ The scripts in `scripts/` look after the machine that runs this stack. The insta
 
 | Script | What it does |
 | --- | --- |
-| `mediacenter-boot.sh` | Waits for Docker, checks NVIDIA, then runs `docker compose up -d` and `postgresql-init`. |
+| `mediacentarr-boot.sh` | Waits for Docker, checks NVIDIA, then runs `docker compose up -d` and `postgresql-init`. |
 | `fix-nvidia-mismatch.sh` | Reloads NVIDIA modules when the loaded driver and userspace disagree, then starts Plex again. |
 | `install-nvidia-prevention.sh` | Keeps daily unattended upgrades away from NVIDIA packages and adds a driver check every 6 hours. |
 | `system-maintenance.sh` | Runs a full apt upgrade, pulls compose images, and reboots so the new kernel module loads cleanly. |

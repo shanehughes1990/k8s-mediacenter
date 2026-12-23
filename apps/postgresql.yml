@@ -15,7 +15,7 @@ services:
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     ports:
       - "5432:5432"
     volumes:
@@ -53,4 +53,4 @@ services:
       - ../config/postgres-init/ensure-databases.sh:/ensure-databases.sh
     command: ["bash", "/ensure-databases.sh"]
     networks:
-      - mediacenter
+      - mediacentarr

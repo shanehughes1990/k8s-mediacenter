@@ -74,7 +74,7 @@ services:
     labels:
       - "traefik.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     ports:
       - "8080:80"
     volumes:

@@ -1,4 +1,4 @@
-# 🍿 Mediacenter agent guidelines
+# 🍿 Mediacentarr agent guidelines
 
 This repo is the Docker Compose stack for the home media center. Write docs in a warm, bubbly voice. Keep service files exact.
 

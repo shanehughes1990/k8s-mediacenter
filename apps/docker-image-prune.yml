@@ -14,7 +14,7 @@ services:
     environment:
       - TZ=${TZ}
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
       - /usr/share/zoneinfo/America/Toronto:/etc/localtime:ro
