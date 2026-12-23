@@ -106,11 +106,11 @@ reload_modules() {
 
 start_plex() {
   echo "=== Starting Plex ==="
-  local compose="/data/workspace/k8s-mediacenter"
+  local compose="/data/workspace/mediacentarr"
   if [[ -f "$compose/docker-compose.yml" ]]; then
     (cd "$compose" && docker compose up -d plex)
   else
-    docker start plex 2>/dev/null || docker compose -f /data/workspace/k8s-mediacenter/docker-compose.yml up -d plex
+    docker start plex 2>/dev/null || docker compose -f /data/workspace/mediacentarr/docker-compose.yml up -d plex
   fi
   sleep 3
   docker ps --filter name=^plex$ --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'

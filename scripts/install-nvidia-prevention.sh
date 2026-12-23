@@ -30,7 +30,7 @@ install -m 0755 "$FIX_SCRIPT" /usr/local/sbin/fix-nvidia-mismatch.sh
 
 # --- 1) Stop unattended upgrades from silently changing the driver ---
 cat >/etc/apt/apt.conf.d/52unattended-upgrades-nvidia <<'EOF'
-// Managed by k8s-mediacenter/scripts/install-nvidia-prevention.sh
+// Managed by mediacentarr/scripts/install-nvidia-prevention.sh
 // NVIDIA kernel modules cannot be hot-swapped safely by package upgrades.
 // Keep security updates for the rest of the system; upgrade nvidia on purpose,
 // then reboot (or run: sudo fix-nvidia-mismatch.sh).

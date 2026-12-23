@@ -17,7 +17,7 @@ services:
       - "traefik.http.services.sabnzbd.loadbalancer.server.port=8080"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/sabnzbd:/config
       - ${DOWNLOADS_DIR}/sabnzbd:/data/downloads

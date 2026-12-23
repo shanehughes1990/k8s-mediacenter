@@ -28,7 +28,7 @@ services:
     ports:
       - "32400:32400/tcp"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/plex:/config
       - ${MEDIA_DIR}:/data/media

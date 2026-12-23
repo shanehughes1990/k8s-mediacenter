@@ -14,6 +14,6 @@ services:
       - "traefik.http.services.tautulli.loadbalancer.server.port=8181"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/tautulli:/config

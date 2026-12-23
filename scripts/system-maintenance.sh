@@ -2,7 +2,7 @@
 # Weekly (or on-demand) host maintenance:
 #   - full apt update/upgrade (including nvidia packages held back from daily unattended)
 #   - autoremove unused packages
-#   - reboot into clean kernel/modules so the mediacenter stack starts healthy
+#   - reboot into clean kernel/modules so the mediacentarr stack starts healthy
 #
 # Invoked by systemd timer: system-maintenance.timer (Mon 04:00 America/Toronto)
 
@@ -44,7 +44,7 @@ log "apt-get autoclean"
 apt-get -y autoclean
 
 # Refresh docker images for the stack (best-effort; Watchtower also handles this)
-COMPOSE_DIR="${COMPOSE_DIR:-/data/workspace/k8s-mediacenter}"
+COMPOSE_DIR="${COMPOSE_DIR:-/data/workspace/mediacentarr}"
 if [[ -f "${COMPOSE_DIR}/docker-compose.yml" ]] && command -v docker &>/dev/null; then
   log "docker compose pull (best-effort)"
   docker compose -f "${COMPOSE_DIR}/docker-compose.yml" --project-directory "$COMPOSE_DIR" pull --ignore-pull-failures 2>&1 | tail -30 || true

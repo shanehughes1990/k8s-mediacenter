@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install automated host updates + Monday 4am (America/Toronto) reboot cycle
-# + ensure mediacenter stack comes up after every boot.
+# + ensure mediacentarr stack comes up after every boot.
 #
 # Usage:
 #   sudo ./scripts/install-system-maintenance.sh
@@ -15,7 +15,7 @@ fi
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 COMPOSE_DIR="$REPO_ROOT"
 
-install -m 0755 "${REPO_ROOT}/scripts/mediacenter-boot.sh" /usr/local/sbin/mediacenter-boot.sh
+install -m 0755 "${REPO_ROOT}/scripts/mediacentarr-boot.sh" /usr/local/sbin/mediacentarr-boot.sh
 install -m 0755 "${REPO_ROOT}/scripts/system-maintenance.sh" /usr/local/sbin/system-maintenance.sh
 install -m 0755 "${REPO_ROOT}/scripts/fix-nvidia-mismatch.sh" /usr/local/sbin/fix-nvidia-mismatch.sh
 install -m 0755 "${REPO_ROOT}/scripts/plex-db-backup.sh" /usr/local/sbin/plex-db-backup.sh
@@ -32,8 +32,8 @@ APT::Periodic::AutocleanInterval "7";
 APT::Periodic::Unattended-Upgrade "1";
 EOF
 
-cat >/etc/apt/apt.conf.d/51unattended-upgrades-mediacenter <<'EOF'
-// Managed by k8s-mediacenter/scripts/install-system-maintenance.sh
+cat >/etc/apt/apt.conf.d/51unattended-upgrades-mediacentarr <<'EOF'
+// Managed by mediacentarr/scripts/install-system-maintenance.sh
 // Daily: apply security + updates automatically.
 // Reboots are NOT done daily — weekly Monday maintenance handles reboot.
 
@@ -54,7 +54,7 @@ EOF
 
 # Keep nvidia off daily unattended (weekly maintenance upgrades them + reboots)
 cat >/etc/apt/apt.conf.d/52unattended-upgrades-nvidia <<'EOF'
-// Managed by k8s-mediacenter — daily unattended must not swap the live NVIDIA module.
+// Managed by mediacentarr — daily unattended must not swap the live NVIDIA module.
 // Weekly system-maintenance.timer upgrades nvidia packages and reboots.
 Unattended-Upgrade::Package-Blacklist {
     "nvidia-";
@@ -66,9 +66,9 @@ EOF
 # ---------------------------------------------------------------------------
 # 2) Boot: docker → nvidia health → compose up
 # ---------------------------------------------------------------------------
-cat >/etc/systemd/system/mediacenter.service <<EOF
+cat >/etc/systemd/system/mediacentarr.service <<EOF
 [Unit]
-Description=Mediacenter Docker Compose stack
+Description=Mediacentarr Docker Compose stack
 Documentation=file://${COMPOSE_DIR}/README.md
 After=network-online.target docker.service
 Wants=network-online.target
@@ -82,7 +82,7 @@ Type=oneshot
 RemainAfterExit=yes
 Environment=COMPOSE_DIR=${COMPOSE_DIR}
 Environment=COMPOSE_FILE=${COMPOSE_DIR}/docker-compose.yml
-ExecStart=/usr/local/sbin/mediacenter-boot.sh
+ExecStart=/usr/local/sbin/mediacentarr-boot.sh
 ExecStop=/usr/bin/docker compose -f ${COMPOSE_DIR}/docker-compose.yml --project-directory ${COMPOSE_DIR} stop
 TimeoutStartSec=600
 TimeoutStopSec=120
@@ -108,7 +108,7 @@ Nice=10
 IOSchedulingClass=best-effort
 IOSchedulingPriority=7
 Environment=REBOOT=1
-Environment=COMPOSE_DIR=/data/workspace/k8s-mediacenter
+Environment=COMPOSE_DIR=/data/workspace/mediacentarr
 ExecStart=/usr/local/sbin/system-maintenance.sh
 TimeoutStartSec=0
 EOF
@@ -169,7 +169,7 @@ fi
 # 5) Enable units
 # ---------------------------------------------------------------------------
 systemctl daemon-reload
-systemctl enable mediacenter.service
+systemctl enable mediacentarr.service
 systemctl enable --now system-maintenance.timer
 
 # Ensure related timers from prior setup still enabled
@@ -177,20 +177,20 @@ systemctl enable --now nvidia-mismatch-check.timer 2>/dev/null || true
 systemctl enable --now plex-db-backup.timer 2>/dev/null || true
 systemctl enable unattended-upgrades.service 2>/dev/null || true
 
-# Start mediacenter unit now (marks RemainAfterExit active; stack already running)
-systemctl start mediacenter.service || true
+# Start mediacentarr unit now (marks RemainAfterExit active; stack already running)
+systemctl start mediacentarr.service || true
 
 echo
 echo "=== Installed ==="
 echo "  Daily:  unattended-upgrades (security + updates; nvidia blacklisted)"
 echo "  Weekly: system-maintenance.timer → Mon 04:00 America/Toronto upgrade+reboot"
-echo "  Boot:   mediacenter.service → nvidia check + docker compose up -d"
+echo "  Boot:   mediacentarr.service → nvidia check + docker compose up -d"
 echo
-systemctl list-timers system-maintenance.timer mediacenter.service nvidia-mismatch-check.timer plex-db-backup.timer --no-pager 2>/dev/null || true
-systemctl status system-maintenance.timer mediacenter.service --no-pager -l 2>/dev/null | head -40
+systemctl list-timers system-maintenance.timer mediacentarr.service nvidia-mismatch-check.timer plex-db-backup.timer --no-pager 2>/dev/null || true
+systemctl status system-maintenance.timer mediacentarr.service --no-pager -l 2>/dev/null | head -40
 echo
 echo "Next maintenance: $(systemctl show system-maintenance.timer -p NextElapseUSecRealtime --value 2>/dev/null || true)"
 echo "Manual dry-run upgrade without reboot:"
 echo "  sudo REBOOT=0 /usr/local/sbin/system-maintenance.sh"
 echo "Manual stack bring-up:"
-echo "  sudo systemctl start mediacenter.service"
+echo "  sudo systemctl start mediacentarr.service"

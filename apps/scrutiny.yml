@@ -31,7 +31,7 @@ services:
       - "traefik.http.services.scrutiny.loadbalancer.server.port=8080"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/scrutiny:/config
       - /run/udev:/run/udev:ro

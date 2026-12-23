@@ -16,7 +16,7 @@ services:
       - "traefik.http.services.wizarr.loadbalancer.server.port=5690"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     ports:
       - "127.0.0.1:5690:5690"
     volumes:

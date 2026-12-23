@@ -1,4 +1,4 @@
-name: mediacenter
+name: mediacentarr
 
 include:
   - apps/authentik.yml
@@ -25,5 +25,5 @@ include:
   # - apps/scrutiny.yml
 
 networks:
-  mediacenter:
+  mediacentarr:
     driver: bridge

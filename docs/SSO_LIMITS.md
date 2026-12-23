@@ -89,7 +89,7 @@ The guest opens `/j/<code>` or `/join`. She signs in with Plex there. Wizarr sha
 
 Wizarr does not create an Authentik user, and Authentik does not create the Plex share. The Authentik account appears later, the first time she opens Homarr and presses Login with Plex. `allow_friends` is on so Authentik accepts the Plex account Wizarr already invited. The enrollment stage `Add to Media Users` then puts that new Authentik user in `media-users`. Shane's account already exists, so that stage does not create him.
 
-An invite left on Automatic walks the four stock Plex pages after the share, including Automatic requests. That page's button opens `https://request.tecsharp.com/`. Mediacenter Invite Bundle now holds those same four pages, in that order, so choosing the bundle shows the same walkthrough. The one stored invitation is already used, and it is not attached to the bundle. Those pages are the tour. The Seerr account is created from the Plex sign-in itself, and it does not wait for the guest to click the button.
+An invite left on Automatic walks the four stock Plex pages after the share, including Automatic requests. That page's button opens `https://request.tecsharp.com/`. Mediacentarr Invite Bundle now holds those same four pages, in that order, so choosing the bundle shows the same walkthrough. The one stored invitation is already used, and it is not attached to the bundle. Those pages are the tour. The Seerr account is created from the Plex sign-in itself, and it does not wait for the guest to click the button.
 
 ### The admin apps have no Plex user inside them
 
@@ -131,7 +131,7 @@ Set on 2026-10-16, from the running apps:
 * `allow_friends` is on for the Plex source, so a Plex account invited by Wizarr can press Login with Plex and land in `media-users`. Wizarr remains the invitation.
 * Tautulli guest access is on for the shared Plex users. HTTP basic auth stays off, and Authentik stays off that hostname.
 * `/invitation/process` and `/plex/callback` are on Wizarr's public skip list.
-* Wizarr's Requests connection creates the Seerr account during the Plex invite. The URL is `https://request.tecsharp.com`. Watchlist sync stays off. Mediacenter Invite Bundle includes the four stock Plex steps, ending on Automatic requests.
+* Wizarr's Requests connection creates the Seerr account during the Plex invite. The URL is `https://request.tecsharp.com`. Watchlist sync stays off. Mediacentarr Invite Bundle includes the four stock Plex steps, ending on Automatic requests.
 * Homarr `Member` is the `media-users` home, with Plex and Request. `Media-Power` is the `media-power-users` home, with those two plus Sonarr and Radarr. `Dashboard` and `Library` stay the admin boards, and both now also show NZBFast, Authentik, and Vaultwarden. Each of those boards has a 2-column phone layout, a 6-column iPad layout, and a 12-column desktop layout, and the tiles fill the row. `jennifergrills385` had a personal home on `Dashboard`, and that override is cleared so she follows `media-users`. Shane's personal home is still `Dashboard` on a large screen and `Library` on a phone.
 
 Left on purpose:

@@ -24,7 +24,7 @@ services:
       - "traefik.http.services.profilarr.loadbalancer.server.port=6868"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/profilarr-v2:/config
   profilarr-parser:
@@ -34,4 +34,4 @@ services:
     expose:
       - "5000"
     networks:
-      - mediacenter
+      - mediacentarr

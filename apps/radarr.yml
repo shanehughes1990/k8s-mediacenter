@@ -17,7 +17,7 @@ services:
       - "traefik.http.services.radarr.loadbalancer.server.port=7878"
       - "com.centurylinklabs.watchtower.enable=true"
     networks:
-      - mediacenter
+      - mediacentarr
     volumes:
       - ${CONFIG_DIR}/radarr:/config
       - ${MOVIES_DIR}:/data/media/movies
